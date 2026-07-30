@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Bagel+Fat+One&family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Salty Sisters — Gen-Z Orange × Violet palette */
+  /* Brand scales — swap these for the final palette in one place */
+  --brand-orange-1: #ff6d00;
+  --brand-orange-2: #ff7900;
+  --brand-orange-3: #ff8500;
+  --brand-orange-4: #ff9100;
+  --brand-orange-5: #ff9e00;
+  --brand-violet-1: #240046;
+  --brand-violet-2: #3c096c;
+  --brand-violet-3: #5a189a;
+  --brand-violet-4: #7b2cbf;
+  --brand-violet-5: #9d4edd;
+
+  /* sage-* remapped to the violet scale (was structural/primary) */
+  --color-sage-900: #240046;
+  --color-sage-800: #3c096c;
+  --color-sage-700: #5a189a;
+  --color-sage-600: #7b2cbf;
+  --color-sage-500: #9d4edd;
+  --color-sage-400: #b15ee8;
+  --color-sage-300: #c77dff;
+  --color-sage-200: #d8a6ff;
+  --color-sage-100: #e9ccff;
+  --color-sage-50: #f6ebff;
+
+  /* sand-* remapped to the creamy palette (DDD5CA F0EBE3 FFFDFA F8F3EE D2CDC6) */
+  --color-sand-900: #3a2f26;
+  --color-sand-800: #574a3d;
+  --color-sand-700: #7a6b58;
+  --color-sand-600: #a08d76;
+  --color-sand-500: #c2b09a;
+  --color-sand-400: #d2cdc6;
+  --color-sand-300: #ddd5ca;
+  --color-sand-200: #f0ebe3;
+  --color-sand-100: #f8f3ee;
+  --color-sand-50: #fffdfa;
+
+  /* creamy palette — direct references */
+  --cream-1: #ddd5ca;
+  --cream-2: #f0ebe3;
+  --cream-3: #fffdfa;
+  --cream-4: #f8f3ee;
+  --cream-5: #d2cdc6;
+
+  --color-orange-accent: #ff7900;
+  --color-orange-hover: #ff9100;
+  --color-orange-light: #fff2e6;
+
+  --color-dark: #240046;
+  --color-dark-muted: #3c096c;
+  --color-warm-white: #fffdfa;
+
+  --font-poster: 'Anton', sans-serif;
+  --font-display: 'Oswald', sans-serif;
+  --font-heading: 'Archivo', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: #fffdfa;
+  --foreground: #240046;
+  --card: #fffdfa;
+  --card-foreground: #240046;
+  --popover: #fffdfa;
+  --popover-foreground: #240046;
+  --primary: #5a189a;
+  --primary-foreground: #fffdfa;
+  --secondary: #f0ebe3;
+  --secondary-foreground: #240046;
+  --muted: #f0ebe3;
+  --muted-foreground: #574a3d;
+  --accent: #ff7900;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #ddd5ca;
+  --input: #ddd5ca;
+  --ring: #9d4edd;
+  --chart-1: #5a189a;
+  --chart-2: #9d4edd;
+  --chart-3: #ff7900;
+  --chart-4: #ff9e00;
+  --chart-5: #c77dff;
+  --sidebar: #240046;
+  --sidebar-foreground: #f6ebff;
+  --sidebar-primary: #ff7900;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3c096c;
+  --sidebar-accent-foreground: #f6ebff;
+  --sidebar-border: #3c096c;
+  --sidebar-ring: #9d4edd;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply text-foreground;
+    background: transparent;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    background: #1c3a22;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4ece1;
+}
+::-webkit-scrollbar-thumb {
+  background: #9d4edd;
+  border-radius: 3px;
+}
+
+.leaflet-container {
+  font-family: var(--font-body) !important;
+  background: #ece3f5 !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important;
+  font-family: var(--font-body) !important;
+}
+.leaflet-popup-tip {
+  box-shadow: none !important;
+}
+
+.photo-strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+.photo-strip-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Poster / display typography */
+.font-poster {
+  font-family: var(--font-poster);
+  letter-spacing: 0.01em;
+}
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Outline text for the scroll marquee */
+.text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+@media (min-width: 768px) {
+  .text-outline { -webkit-text-stroke: 3px currentColor; }
+}
+
+/* Liquid gradient headline placeholder (until final PNG assets arrive) */
+.liquid-text {
+  background: linear-gradient(100deg, var(--brand-orange-1) 0%, var(--brand-orange-5) 35%, var(--brand-violet-5) 70%, var(--brand-violet-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Rotating circle badge */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px !important;
+}
+
+/* ============================================================
+   Blurred green velvet page background (durchgehend / fixed)
+   ============================================================ */
+.velvet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background-image: url('/images/velvet-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* extra blur + soft scale so the seam/edges never show */
+  filter: blur(6px) saturate(1.05);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+/* subtle depth vignette + darkening so cream panels and orange pop */
+.velvet-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 20%, rgba(0,0,0,0) 40%, rgba(10,26,14,0.45) 100%),
+    linear-gradient(180deg, rgba(20,40,22,0.18) 0%, rgba(12,28,15,0.30) 100%);
+}
+
+/* ============================================================
+   Glossy orange "balloon" headline (à la FREE SHIP FRIDAY)
+   ============================================================ */
+.headline-balloon {
+  font-family: 'Bagel Fat One', 'Anton', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+  /* gloss sheen on top + rich orange body, both clipped to the text */
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.35) 16%, rgba(255,255,255,0) 34%),
+    linear-gradient(180deg, #ffc178 0%, #ff9a3d 34%, #ff7a12 60%, #ff6300 82%, #e15600 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* soft 3D depth + drop shadow (drop-shadow works with clipped text) */
+  filter:
+    drop-shadow(0 2px 0 rgba(176,66,0,0.55))
+    drop-shadow(0 4px 0 rgba(140,52,0,0.35))
+    drop-shadow(0 10px 16px rgba(0,0,0,0.35));
+  paint-order: stroke fill;
+}
+/* keep the liquid-heading placeholder consistent with the balloon look */
+.liquid-text.headline-balloon {
+  -webkit-text-stroke: 0;
+}
